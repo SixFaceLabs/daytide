@@ -1,0 +1,6 @@
+{
+  "name": "daytide",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test", "build": "node tools/build.mjs" }
+}
