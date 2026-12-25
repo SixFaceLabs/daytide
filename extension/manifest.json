@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "DayTide: Reminders, Tasks & Sticky Notes",
   "short_name": "DayTide",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "Reminders to drink water, take breaks and stretch, plus a simple task list and sticky notes. Private, no account needed.",
   "permissions": ["alarms", "notifications", "storage"],
   "background": { "service_worker": "background.js", "type": "module" },
@@ -13,7 +13,7 @@
   },
   "commands": {
     "new-note": {
-      "suggested_key": { "default": "Alt+Shift+N" },
+      "suggested_key": { "default": "Alt+Shift+S" },
       "description": "Write a new sticky note"
     }
   },

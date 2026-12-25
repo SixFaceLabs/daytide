@@ -27,7 +27,7 @@ Done, or snooze from the popup.
 - Reminders only appear while the browser is running. A missed timed reminder is
   delivered when the browser opens again; a missed repeating one is skipped.
 - Clicking a notification counts as Done.
-- Alt+Shift+N opens a new sticky note in its own window. Change the keys at
+- Alt+Shift+S opens a new sticky note in its own window. Change the keys at
   `chrome://extensions/shortcuts`.
 
 ## Code

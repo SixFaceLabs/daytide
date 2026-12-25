@@ -28,7 +28,7 @@ TASKS
 
 STICKY NOTES
 • Jot things down in four colours, saved as you type
-• Pop a note out into its own small window, or press Alt+Shift+N for a new one
+• Pop a note out into its own small window, or press Alt+Shift+S for a new one (you can change the keys)
 
 EASY TO KEEP UP WITH
 • Answer from the notification: Done, or Snooze
@@ -78,7 +78,7 @@ Chrome: Well-being. Edge: Productivity. Firefox: Alerts & Updates. (Pick the clo
 
 | Store | File |
 |---|---|
-| Chrome Web Store, Edge Add-ons | `dist/daytide-chrome-1.5.0.zip` |
-| Firefox Add-ons | `dist/daytide-firefox-1.5.0.zip` |
+| Chrome Web Store, Edge Add-ons | `dist/daytide-chrome-1.5.1.zip` |
+| Firefox Add-ons | `dist/daytide-firefox-1.5.1.zip` |
 
 For an update, raise `version` in `extension/manifest.json`, then run `npm test` and `npm run build`.
