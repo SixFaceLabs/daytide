@@ -7,6 +7,8 @@ import { createScene } from './scene.js';
 const app = document.getElementById('app');
 const toastBox = document.getElementById('toast');
 const APP_NAME = chrome.runtime.getManifest().short_name;
+// Firefox notifications have no buttons, sound switch or "stay" option.
+const FIREFOX = location.protocol === 'moz-extension:';
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const CATEGORIES = { health: 'Health', movement: 'Movement', food: 'Food', work: 'Work', home: 'Home', mind: 'Mind' };
 const EASE = 'cubic-bezier(.16, 1, .3, 1)';
@@ -541,8 +543,9 @@ function settings() {
           field('Until', h('input', { name: 'end', type: 'time', value: s.end }))),
         h('small', { className: 'hint' }, 'Repeating reminders stay quiet outside these hours. Reminders set for an exact time always arrive.')),
       field('Snooze for (minutes)', h('input', { name: 'snooze', type: 'number', min: 1, max: 240, value: s.snooze })),
-      toggle('sound', 'Play a sound'),
-      toggle('stay', 'Keep notifications up until I answer'),
+      FIREFOX
+        ? h('small', { className: 'hint' }, 'Click a notification to mark it done. To snooze it, open DayTide.')
+        : [toggle('sound', 'Play a sound'), toggle('stay', 'Keep notifications up until I answer')],
       h('div', { className: 'field' },
         h('button', { type: 'button', className: 'soft', act: { do: 'test' } }, icon('bell'), 'Send a test notification'),
         h('small', { className: 'hint' }, 'Nothing appeared? Allow notifications for this browser in your system settings, and check that Do Not Disturb is off.')),

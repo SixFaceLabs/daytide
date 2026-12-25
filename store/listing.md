@@ -78,7 +78,19 @@ Chrome: Well-being. Edge: Productivity. Firefox: Alerts & Updates. (Pick the clo
 
 | Store | File |
 |---|---|
-| Chrome Web Store, Edge Add-ons | `dist/daytide-chrome-1.5.1.zip` |
-| Firefox Add-ons | `dist/daytide-firefox-1.5.1.zip` |
+| Chrome Web Store, Edge Add-ons | `dist/daytide-chrome-1.5.2.zip` |
+| Firefox Add-ons | `dist/daytide-firefox-1.5.2.zip` |
 
 For an update, raise `version` in `extension/manifest.json`, then run `npm test` and `npm run build`.
+
+## Firefox differences
+
+Firefox notifications have no Done and Snooze buttons. Use the same description, but replace
+"Answer from the notification: Done, or Snooze" with:
+
+• Click a notification to mark it done, or open DayTide to snooze it
+
+**Notes for reviewers:** No account is needed. The code is not minified or bundled, and the extension makes no network
+requests. For an instant notification, open Settings and click "Send a test notification". For a real reminder, choose
+Add, "Create your own", and set "Minutes between reminders" to 1. Repeating reminders stay quiet outside the active
+hours in Settings (9:00 to 21:00 by default).
