@@ -62,7 +62,7 @@ Chrome: Well-being. Edge: Productivity. Firefox: Alerts & Updates. (Pick the clo
 
 **Data collected:** None. Tick no data types, then tick the certification statements.
 
-**Privacy policy:** `store/privacy-policy.md`. If a store asks for a link, host this text on your website first and add a contact address.
+**Privacy policy:** https://github.com/SixFaceLabs/daytide/blob/main/store/privacy-policy.md
 
 ## Images
 

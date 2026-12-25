@@ -9,3 +9,7 @@ The reminders, tasks and notes you create, your settings (including the name you
 DayTide has no account, server, analytics or advertising, and it cannot see the websites you visit.
 
 If this ever changes, this policy will be updated before the new version is released.
+
+## Contact
+
+Questions about this policy or DayTide? Email SixFace Labs at [sixfacelabs@gmail.com](mailto:sixfacelabs@gmail.com).
