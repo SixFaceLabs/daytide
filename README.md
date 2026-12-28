@@ -10,25 +10,35 @@ Made by [SixFace Labs](https://github.com/SixFaceLabs).
 
 ## Install
 
-**Chrome, Edge, Brave, Opera**
+DayTide is free. Get it from your browser's store:
 
-1. Open `chrome://extensions` (Edge: `edge://extensions`).
-2. Turn on **Developer mode**.
-3. Click **Load unpacked** and choose the `extension` folder.
-4. Pin DayTide, open it, then use **Settings > Send a test notification** to check notifications.
+- **Chrome and Brave:** [Chrome Web Store](https://chromewebstore.google.com/detail/dgeinlmnlaipchnieolifhlfihlbdkbp)
+- **Edge:** [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/npjhfjhpoebnafcofcaipmllnginclaa)
+- **Firefox 140+:** [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/daytide/)
 
-**Firefox 140+** (temporary, until Firefox closes): run `npm run build`, open
-`about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and choose
-`dist/firefox/manifest.json`. Firefox notifications have no buttons: click one for
-Done, or snooze from the popup.
+After installing, pin DayTide, open it, then use **Settings > Send a test notification**
+to check notifications.
 
 ## Good to know
 
 - Reminders only appear while the browser is running. A missed timed reminder is
   delivered when the browser opens again; a missed repeating one is skipped.
-- Clicking a notification counts as Done.
+- Clicking a notification counts as Done. Firefox notifications have no buttons, so
+  snooze from the popup there.
 - Alt+Shift+S opens a new sticky note in its own window. Change the keys at
   `chrome://extensions/shortcuts`.
+
+## Run it from the code
+
+**Chrome, Edge, Brave, Opera**
+
+1. Open `chrome://extensions` (Edge: `edge://extensions`).
+2. Turn on **Developer mode**.
+3. Click **Load unpacked** and choose the `extension` folder.
+
+**Firefox 140+** (temporary, until Firefox closes): run `npm run build`, open
+`about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and choose
+`dist/firefox/manifest.json`.
 
 ## Code
 
