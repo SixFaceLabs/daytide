@@ -14,6 +14,7 @@ export const DEFAULT_SETTINGS = {
   snooze: 10,
   sound: true,
   stay: false,
+  asWindow: false, // show due reminders in our own window instead of a notification
   theme: 'system',
   greet: true,
   name: '', // for the greeting; optional

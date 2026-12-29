@@ -189,7 +189,9 @@ test('the greeting follows the clock, uses the name, and counts open tasks', () 
 });
 
 test('settings added later get their defaults', () => {
-  assert.equal(migrate({ version: 3, reminders: [], tasks: [], settings: { snooze: 5 } }).settings.greet, true);
+  const { settings } = migrate({ version: 3, reminders: [], tasks: [], settings: { snooze: 5 } });
+  assert.equal(settings.greet, true);
+  assert.equal(settings.asWindow, false); // people whose notifications work see no change
 });
 
 test('the scene follows the chosen sunrise and sunset', () => {

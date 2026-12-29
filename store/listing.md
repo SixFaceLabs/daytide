@@ -32,6 +32,7 @@ STICKY NOTES
 
 EASY TO KEEP UP WITH
 • Answer from the notification: Done, or Snooze
+• Notifications blocked on your computer? Show reminders in a small window instead
 • Set a daily goal, such as 8 glasses of water, and watch it fill up
 • A friendly greeting for the time of day, with your name if you like
 • The tide rises as your next reminder gets closer
@@ -78,8 +79,8 @@ Chrome: Well-being. Edge: Productivity. Firefox: Alerts & Updates. (Pick the clo
 
 | Store | File |
 |---|---|
-| Chrome Web Store, Edge Add-ons | `dist/daytide-chrome-1.5.2.zip` |
-| Firefox Add-ons | `dist/daytide-firefox-1.5.2.zip` |
+| Chrome Web Store, Edge Add-ons | `dist/daytide-chrome-1.6.0.zip` |
+| Firefox Add-ons | `dist/daytide-firefox-1.6.0.zip` |
 
 For an update, raise `version` in `extension/manifest.json`, then run `npm test` and `npm run build`.
 

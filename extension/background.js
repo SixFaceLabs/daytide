@@ -22,7 +22,8 @@ function update(msg) {
 
     // An answered or deleted reminder should not linger on screen.
     if (msg?.id && !state.waiting[msg.id]) await chrome.notifications.clear(msg.id);
-    for (const item of shown) await notify(item, state.settings);
+    if (shown.length && state.settings.asWindow) await showWindow();
+    else for (const item of shown) await notify(item, state.settings);
     await showBadge(state);
     return state;
   });
@@ -57,6 +58,19 @@ async function showNotification(id, { title, message, iconUrl, snooze, settings 
   }
 }
 
+/** Open the window that lists everything due, replacing an earlier one that may be buried. */
+async function showWindow(query = '') {
+  const { dueWindow } = await chrome.storage.session.get('dueWindow');
+  if (dueWindow) await chrome.windows.remove(dueWindow).catch(() => {}); // already closed
+  const url = chrome.runtime.getURL(`due.html${query}`);
+  const size = { type: 'popup', width: 360, height: 200 };
+  // Unfocused, so it never catches what someone is typing. Firefox may refuse that.
+  const { id } = await chrome.windows.create({ url, ...size, focused: false }).catch(() => chrome.windows.create({ url, ...size }));
+  // Windows opens it behind another program that is in use, so flash its taskbar button.
+  await chrome.windows.update(id, { drawAttention: true }).catch(() => {});
+  await chrome.storage.session.set({ dueWindow: id });
+}
+
 async function showBadge(state) {
   const waiting = Object.keys(state.waiting).length;
   const text = state.pausedUntil ? 'II' : waiting ? String(waiting) : '';
@@ -85,11 +99,14 @@ chrome.runtime.onMessage.addListener((msg, _sender, respond) => {
   const work =
     msg.type === 'test'
       ? update().then(async (state) => {
-          await showNotification('test', {
-            title: `${chrome.runtime.getManifest().short_name} is working`,
-            message: 'This is how your reminders will look.',
-            settings: state.settings,
-          });
+          if (state.settings.asWindow) await showWindow('?test');
+          else {
+            await showNotification('test', {
+              title: `${chrome.runtime.getManifest().short_name} is working`,
+              message: 'This is how your reminders will look.',
+              settings: state.settings,
+            });
+          }
           return state;
         })
       : update(msg.type === 'open' ? null : msg);

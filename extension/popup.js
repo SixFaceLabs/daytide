@@ -543,12 +543,19 @@ function settings() {
           field('Until', h('input', { name: 'end', type: 'time', value: s.end }))),
         h('small', { className: 'hint' }, 'Repeating reminders stay quiet outside these hours. Reminders set for an exact time always arrive.')),
       field('Snooze for (minutes)', h('input', { name: 'snooze', type: 'number', min: 1, max: 240, value: s.snooze })),
-      FIREFOX
+      h('div', { className: 'field' },
+        toggle('asWindow', 'Show reminders in a small window'),
+        h('small', { className: 'hint' }, 'For computers that block notifications. If another program covers it, look for the flashing taskbar button.')),
+      s.asWindow ? toggle('sound', 'Play a sound') : FIREFOX
         ? h('small', { className: 'hint' }, 'Click a notification to mark it done. To snooze it, open DayTide.')
         : [toggle('sound', 'Play a sound'), toggle('stay', 'Keep notifications up until I answer')],
       h('div', { className: 'field' },
-        h('button', { type: 'button', className: 'soft', act: { do: 'test' } }, icon('bell'), 'Send a test notification'),
-        h('small', { className: 'hint' }, 'Nothing appeared? Allow notifications for this browser in your system settings, and check that Do Not Disturb is off.')),
+        h('button', { type: 'button', className: 'soft', act: { do: 'test' } }, icon('bell'), s.asWindow ? 'Open a test window' : 'Send a test notification'),
+        view.tested && !s.asWindow && h('div', { className: 'help', id: 'test-help', role: 'status' },
+          h('h2', {}, 'Test sent. Didn’t see it?'),
+          h('p', {}, 'Your computer is probably hiding it. Turn off Do Not Disturb, and allow notifications for this browser in your system settings.'),
+          h('p', {}, 'If your workplace has blocked them, use a small window instead.'),
+          h('button', { type: 'button', className: 'main', act: { do: 'useWindow' } }, 'Use a small window'))),
       h('div', { className: 'about hint' },
         h('p', {}, `${APP_NAME} ${chrome.runtime.getManifest().version}`),
         h('p', {}, 'Your reminders, tasks and notes stay in this browser. Nothing is collected or sent anywhere.'))));
@@ -679,7 +686,17 @@ const actions = {
     document.getElementById('icon-button').setAttribute('aria-expanded', String(!grid.hidden));
   },
   async test() {
-    if (await run({ type: 'test' })) toast('Test sent');
+    if (!(await run({ type: 'test' }))) return;
+    if (state.settings.asWindow) return;
+    view = { ...view, tested: true };
+    refresh();
+    document.getElementById('test-help').scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
+  },
+  async useWindow() {
+    toastBox.replaceChildren();
+    if (!(await run({ type: 'settings', settings: { asWindow: true } }))) return;
+    refresh();
+    await run({ type: 'test' });
   },
 };
 
@@ -764,8 +781,9 @@ app.addEventListener('change', async (e) => {
     refresh();
   } else if (form?.id === 'settings-form') {
     const problem = await send({ type: 'settings', settings: { [name]: type === 'checkbox' ? checked : value } });
-    if (problem) showProblem(form, problem);
-    else clearProblem(form);
+    if (problem) return showProblem(form, problem);
+    clearProblem(form);
+    if (name === 'asWindow') refresh(); // a window has different options
   }
 });
 

@@ -25,6 +25,8 @@ to check notifications.
   delivered when the browser opens again; a missed repeating one is skipped.
 - Clicking a notification counts as Done. Firefox notifications have no buttons, so
   snooze from the popup there.
+- If your computer blocks notifications, turn on **Show reminders in a small window**
+  in Settings. When another program covers it, its taskbar button flashes.
 - Alt+Shift+S opens a new sticky note in its own window. Change the keys at
   `chrome://extensions/shortcuts`.
 
